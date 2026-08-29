@@ -1,0 +1,45 @@
+import { useMemo, useState } from 'react'
+import { DatasetSizeControl } from './components/DatasetSizeControl'
+import { DomCounter } from './components/DomCounter'
+import { MilestoneNav } from './components/MilestoneNav'
+import { DEFAULT_DATASET_SIZE, type DatasetSize } from './data/constants'
+import { generateEmissions } from './data/generateEmissions'
+import { M1NaiveList } from './milestones/M1NaiveList'
+import type { MilestoneId } from './types/milestone'
+
+export default function App() {
+  const [milestone, setMilestone] = useState<MilestoneId>('m1')
+  const [datasetSize, setDatasetSize] = useState<DatasetSize>(DEFAULT_DATASET_SIZE)
+  const rows = useMemo(() => generateEmissions(datasetSize), [datasetSize])
+
+  return (
+    <div className="app">
+      <header className="app-header">
+        <p className="eyebrow">Sandbox didático</p>
+        <h1>Inventário de emissões de carbono</h1>
+        <p className="lede">
+          Compare os 6 milestones. O contador abaixo mostra quantas linhas
+          realmente existem no DOM — o ponto da virtualização.
+        </p>
+        <MilestoneNav current={milestone} onChange={setMilestone} />
+        <div className="toolbar">
+          <DatasetSizeControl value={datasetSize} onChange={setDatasetSize} />
+          <DomCounter />
+        </div>
+      </header>
+
+      <main className="app-main">
+        {milestone === 'm1' ? <M1NaiveList rows={rows} /> : <ComingSoon />}
+      </main>
+    </div>
+  )
+}
+
+function ComingSoon() {
+  return (
+    <p className="coming-soon">
+      Este milestone entra no próximo commit. Volte ao M1 ou avance o
+      histórico git.
+    </p>
+  )
+}
