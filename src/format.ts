@@ -12,7 +12,10 @@ export function formatQuantidade(value: number): string {
   return value.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 }
 
-export function rowSummary(row: Emission): string {
+export function virtualRowClassName(index: number, extras: string = ''): string {
+  const alt = index % 2 === 0 ? '' : ' is-alt'
+  return `virtual-row${extras ? ` ${extras}` : ''}${alt}`
+}
   return [
     row.fonte,
     `escopo ${row.escopo}`,

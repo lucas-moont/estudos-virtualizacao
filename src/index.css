@@ -245,10 +245,17 @@ p {
   padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   font-size: 0.85rem;
+  box-sizing: border-box;
 }
 
-.virtual-row:nth-child(even) {
+.virtual-row.is-alt {
   background: var(--row-alt);
+}
+
+.virtual-row-fixed {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .row-note {

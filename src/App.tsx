@@ -5,6 +5,7 @@ import { MilestoneNav } from './components/MilestoneNav'
 import { DEFAULT_DATASET_SIZE, type DatasetSize } from './data/constants'
 import { generateEmissions } from './data/generateEmissions'
 import { M1NaiveList } from './milestones/M1NaiveList'
+import { M2VirtualFixed } from './milestones/M2VirtualFixed'
 import type { MilestoneId } from './types/milestone'
 
 export default function App() {
@@ -29,7 +30,9 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        {milestone === 'm1' ? <M1NaiveList rows={rows} /> : <ComingSoon />}
+        {milestone === 'm1' ? <M1NaiveList rows={rows} /> : null}
+        {milestone === 'm2' ? <M2VirtualFixed rows={rows} /> : null}
+        {milestone !== 'm1' && milestone !== 'm2' ? <ComingSoon /> : null}
       </main>
     </div>
   )
