@@ -16,6 +16,8 @@ export function virtualRowClassName(index: number, extras: string = ''): string 
   const alt = index % 2 === 0 ? '' : ' is-alt'
   return `virtual-row${extras ? ` ${extras}` : ''}${alt}`
 }
+
+export function rowSummary(row: Emission): string {
   return [
     row.fonte,
     `escopo ${row.escopo}`,
