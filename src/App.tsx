@@ -9,6 +9,7 @@ import { M2VirtualFixed } from './milestones/M2VirtualFixed'
 import { M3VariableHeight } from './milestones/M3VariableHeight'
 import { M4StickyWideTable } from './milestones/M4StickyWideTable'
 import { M5Infinite } from './milestones/M5Infinite'
+import { M6Extras } from './milestones/M6Extras'
 import type { MilestoneId } from './types/milestone'
 
 export default function App() {
@@ -38,17 +39,8 @@ export default function App() {
         {milestone === 'm3' ? <M3VariableHeight rows={rows} /> : null}
         {milestone === 'm4' ? <M4StickyWideTable rows={rows} /> : null}
         {milestone === 'm5' ? <M5Infinite rows={rows} /> : null}
-        {milestone === 'm6' ? <ComingSoon /> : null}
+        {milestone === 'm6' ? <M6Extras rows={rows} /> : null}
       </main>
     </div>
-  )
-}
-
-function ComingSoon() {
-  return (
-    <p className="coming-soon">
-      Este milestone entra no próximo commit. Volte ao M1 ou avance o
-      histórico git.
-    </p>
   )
 }

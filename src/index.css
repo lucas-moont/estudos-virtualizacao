@@ -315,6 +315,13 @@ p {
   font-size: 0.85rem;
 }
 
+.extras-bar form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+
 .extras-bar input,
 .extras-bar select {
   font: inherit;
