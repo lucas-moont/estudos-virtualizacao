@@ -8,6 +8,7 @@ import { M1NaiveList } from './milestones/M1NaiveList'
 import { M2VirtualFixed } from './milestones/M2VirtualFixed'
 import { M3VariableHeight } from './milestones/M3VariableHeight'
 import { M4StickyWideTable } from './milestones/M4StickyWideTable'
+import { M5Infinite } from './milestones/M5Infinite'
 import type { MilestoneId } from './types/milestone'
 
 export default function App() {
@@ -36,12 +37,8 @@ export default function App() {
         {milestone === 'm2' ? <M2VirtualFixed rows={rows} /> : null}
         {milestone === 'm3' ? <M3VariableHeight rows={rows} /> : null}
         {milestone === 'm4' ? <M4StickyWideTable rows={rows} /> : null}
-        {milestone !== 'm1' &&
-        milestone !== 'm2' &&
-        milestone !== 'm3' &&
-        milestone !== 'm4' ? (
-          <ComingSoon />
-        ) : null}
+        {milestone === 'm5' ? <M5Infinite rows={rows} /> : null}
+        {milestone === 'm6' ? <ComingSoon /> : null}
       </main>
     </div>
   )

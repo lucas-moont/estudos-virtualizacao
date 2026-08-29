@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
+
 type LessonBannerProps = {
   title: string
-  children: string
+  children: ReactNode
 }
 
 export function LessonBanner({ title, children }: LessonBannerProps) {
