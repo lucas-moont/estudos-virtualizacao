@@ -289,7 +289,7 @@ p {
   grid-template-columns: 72px 180px 72px 1.4fr 110px 70px 100px 120px 160px 1.6fr;
   gap: 8px;
   align-items: start;
-  box-sizing: border-box;
+  width: 100%;
 }
 
 .cell {
